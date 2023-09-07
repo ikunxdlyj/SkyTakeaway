@@ -4,6 +4,7 @@ import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
+import com.sky.dto.PasswordEditDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
 import com.sky.result.PageResult;
@@ -94,6 +95,9 @@ public class EmployeeController {
         return Result.success(pageResult);
     }
 
+    /*
+    开启禁用账号
+     */
     @PostMapping("/status/{status}")
     @ApiOperation("启用禁用员工账号")
     public Result startOrStop(@PathVariable Integer status, Long id) {
@@ -102,6 +106,9 @@ public class EmployeeController {
         return Result.success();
     }
 
+    /*
+    查询员工
+     */
     @GetMapping("/{id}")
     @ApiOperation("id查询员工")
     public Result<EmployeeDTO> selectEmployeeId(@PathVariable Long id) {
@@ -110,6 +117,9 @@ public class EmployeeController {
         return Result.success(employeeDTO);
     }
 
+    /*
+    修改员工信息
+     */
     @PutMapping
     @ApiOperation("前端对象修改值")
     public Result updateEmployee(@RequestBody EmployeeDTO employeeDTO) {
@@ -118,4 +128,17 @@ public class EmployeeController {
         return Result.success();
     }
 
+    /*
+    修改密码
+
+    拿到的旧密码  根据id 去对比看是否正确
+    再修改新的值
+     */
+    @PutMapping("/editPassword")
+    @ApiOperation("修改密码")
+    public Result updateEmployeePass(@RequestBody PasswordEditDTO passwordEditDTO) {
+        log.info("员工密码修改{}", passwordEditDTO);
+        employeeService.updateEmployeePass(passwordEditDTO);
+        return Result.success();
+    }
 }

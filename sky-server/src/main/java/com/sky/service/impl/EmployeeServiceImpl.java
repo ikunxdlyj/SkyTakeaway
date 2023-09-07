@@ -9,6 +9,7 @@ import com.sky.context.BaseContext;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
+import com.sky.dto.PasswordEditDTO;
 import com.sky.entity.Employee;
 import com.sky.exception.AccountLockedException;
 import com.sky.exception.AccountNotFoundException;
@@ -23,6 +24,8 @@ import org.springframework.util.DigestUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
+import static com.sky.constant.MessageConstant.PASSWORD_ERROR;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
@@ -54,13 +57,13 @@ public class EmployeeServiceImpl implements EmployeeService {
         password = DigestUtils.md5DigestAsHex(password.getBytes());
         if (!password.equals(employee.getPassword())) {
             //密码错误
-            throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
+            throw new PasswordErrorException(PASSWORD_ERROR);
         }
 
 
         if (!password.equals(employee.getPassword())) {
             //密码错误
-            throw new PasswordErrorException(MessageConstant.PASSWORD_ERROR);
+            throw new PasswordErrorException(PASSWORD_ERROR);
         }
 
         if (employee.getStatus() == StatusConstant.DISABLE) {
@@ -91,7 +94,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setUpdateTime(LocalDateTime.now());
 
         // 设置当前记录人id和修改人id
-        //TODO 后期需要改为当前登录用户的id
         employee.setCreateUser(BaseContext.getCurrentId());
         employee.setUpdateUser(BaseContext.getCurrentId());
 
@@ -146,6 +148,33 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .name(employeeDTO.getName())
                 .sex(employeeDTO.getSex())
                 .idNumber(employeeDTO.getIdNumber())
+                .build();
+        employeeMapper.update(employee);
+    }
+
+    @Override
+    public void updateEmployeePass(PasswordEditDTO passwordEditDTO) {
+        Long id =BaseContext.getCurrentId();
+
+        // 先拿到旧密码 md5加密后， 进行校验
+        String oldPassword = passwordEditDTO.getOldPassword();
+        String oldPassword1 = DigestUtils.md5DigestAsHex(oldPassword.getBytes());
+        System.out.println(oldPassword1);
+        // 查询是否有这个旧密码
+        int i = employeeMapper.checkOldPassword(id, oldPassword1);
+        System.out.println(i);
+
+        if (i <= 0) {
+            throw new PasswordErrorException(PASSWORD_ERROR);
+        }
+
+        // 新密码加密
+        String newPassword = passwordEditDTO.getNewPassword();
+        String newPassword1 = DigestUtils.md5DigestAsHex(newPassword.getBytes());
+
+        Employee employee = Employee.builder()
+                .id(id)
+                .password(newPassword1)
                 .build();
         employeeMapper.update(employee);
     }

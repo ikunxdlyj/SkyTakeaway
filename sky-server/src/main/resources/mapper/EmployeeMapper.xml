@@ -30,4 +30,8 @@
         WHERE id = #{id}
     </update>
 
+    <!-- 根据员工ID和密码查询员工数据，如果存在则表示密码正确 -->
+    <select id="checkOldPassword" resultType="int">
+        SELECT COUNT(*) FROM employee WHERE id = #{id} AND password = #{oldPassword}
+    </select>
 </mapper>
