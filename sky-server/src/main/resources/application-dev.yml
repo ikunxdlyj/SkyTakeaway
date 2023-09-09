@@ -6,3 +6,8 @@ sky:
     database: sky_take_out
     username: root
     password: ${SKY_DB_PASSWORD:}
+  alioss:
+    endpoint: ${SKY_OSS_ENDPOINT:https://example.invalid}
+    access-key-id: ${SKY_OSS_ACCESS_KEY_ID:local-unused}
+    access-key-secret: ${SKY_OSS_ACCESS_KEY_SECRET:local-unused}
+    bucket-name: ${SKY_OSS_BUCKET:local-unused}
