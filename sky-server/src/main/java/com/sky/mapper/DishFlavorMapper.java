@@ -1,28 +1,25 @@
 package com.sky.mapper;
 
 import com.sky.entity.DishFlavor;
-import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
 /**
- * @author Mtz
- * @version 1.0
- * @2023/9/89:15
- * @function
- * @comment
+ * @date: 2023/2/23 15:28
+ * @author: linying
  */
 @Mapper
 public interface DishFlavorMapper {
 
-    void insertBatch(List<DishFlavor> flavors);
+    void insert(DishFlavor dishFlavor);
 
-    @Delete("delete from dish_flavor where dish_id = #{dishId}")
-    void deleteByDishId(Long dishId);
+    void batchInsert(@Param("dishFlavors") List<DishFlavor> dishFlavors);
 
+    void delete(List<Long> dishIds);
 
-    @Select("select * from dish_flavor where dish_id = #{dishId}")
-    List<DishFlavor> getByDishId(Long dishId);
+    List<DishFlavor> findByDishId(Long dishId);
+
+    List<DishFlavor> findByDishIds(List<Long> dishIds);
 }

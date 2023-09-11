@@ -11,3 +11,10 @@ sky:
     access-key-id: ${SKY_OSS_ACCESS_KEY_ID:local-unused}
     access-key-secret: ${SKY_OSS_ACCESS_KEY_SECRET:local-unused}
     bucket-name: ${SKY_OSS_BUCKET:local-unused}
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+  wechat:
+    appid: ${SKY_WECHAT_APP_ID:local-unused}
+    secret: ${SKY_WECHAT_APP_SECRET:local-unused}

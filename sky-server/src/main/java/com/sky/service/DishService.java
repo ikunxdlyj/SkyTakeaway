@@ -4,34 +4,30 @@ import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.result.PageResult;
 import com.sky.vo.DishVO;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
 /**
- * @author Mtz
- * @version 1.0
- * @2023/9/88:56
- * @function
- * @comment
+ * @date: 2023/2/23 13:58
+ * @author: linying
  */
 public interface DishService {
+    PageResult page(DishPageQueryDTO dishPageQueryDTO);
 
+    void save(DishDTO dishDTO);
 
+    void delete(List<Long> ids);
 
-    /*
-    新增菜品和对应的数据
+    DishVO getById(Long id);
+
+    void edit(DishDTO dishDTO);
+
+    List<DishVO> getByCategory(Long categoryId);
+
+    /**
+     * 菜品的起售停售
+     * @param status
+     * @param id
      */
-    public void saveWithFlavor(DishDTO dishDTO);
-
-    PageResult pageQuery(DishPageQueryDTO dishPageQueryDTO);
-
-    void deleteBatch(List<Long> ids);
-
     void startOrStop(Integer status, Long id);
-
-
-    DishVO getByWithFlavor(Long id);
-
-    void updateWithFlavor(DishDTO dishDTO);
 }
