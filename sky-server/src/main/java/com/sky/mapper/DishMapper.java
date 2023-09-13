@@ -6,9 +6,9 @@ import com.sky.entity.Dish;
 import com.sky.enumeration.OperationType;
 import com.sky.vo.DishVO;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * @date: 2023/2/22 9:32
@@ -16,6 +16,10 @@ import java.util.Map;
  */
 @Mapper
 public interface DishMapper {
+
+    @Select("select * from dish where id = #{id}")
+    Dish getById(Long id);
+
     Integer countByCategoryId(Long id);
 
     List<DishVO> page(DishPageQueryDTO dishPageQueryDTO);
@@ -35,10 +39,4 @@ public interface DishMapper {
 
     List<Dish> findByIds(List<Long> dishIds);
 
-    /**
-     * 根据条件统计菜品数量
-     * @param map
-     * @return
-     */
-    Integer countByMap(Map map);
 }

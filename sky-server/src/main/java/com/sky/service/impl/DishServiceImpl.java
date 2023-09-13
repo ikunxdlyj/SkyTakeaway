@@ -128,7 +128,7 @@ public class DishServiceImpl implements DishService {
     @Override
     @Transactional
     public void delete(List<Long> dishIds) {
-        System.out.println("参数......................."+dishIds);
+        System.out.println("参数......................." + dishIds);
 
         // 判断当前菜品是否可以删除
         //1. 菜品是否在起售中 查询这些菜品是否有起售中的
@@ -214,8 +214,8 @@ public class DishServiceImpl implements DishService {
      */
     @Override
     public void startOrStop(Integer status, Long id) {
-        System.out.println("status.........................."+status);
-        System.out.println("id.........................."+id);
+        System.out.println("status.........................." + status);
+        System.out.println("id.........................." + id);
 
         //被套餐关联的菜品不能被停售---通过菜品id查setmeal_dish表
         SetmealDish setmealDish = setMealDishMapper.getSetmealDishByDishId(id);
@@ -233,3 +233,4 @@ public class DishServiceImpl implements DishService {
         dishMapper.update(dish);
     }
 }
+
