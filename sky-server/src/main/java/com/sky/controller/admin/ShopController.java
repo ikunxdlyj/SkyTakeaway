@@ -29,6 +29,8 @@ public class ShopController {
     @PutMapping("/{status}")
     @ApiOperation("设置店铺的营业状态")
     public Result setStaus(@PathVariable Integer status) {
+        System.out.println("................................"+status);
+
         log.info("设置店铺的营业状态：{}", status == 1 ? "营业中" : "打样中");
         redisTemplate.opsForValue().set("SHOP_STATUS", status);
         return Result.success();

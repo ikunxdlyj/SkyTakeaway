@@ -104,4 +104,6 @@ public interface OrderServuce {
      * @param id
      */
     void complete(Long id);
+
+    void reminder(Long id);
 }

@@ -9,6 +9,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @date: 2023/2/22 9:32
@@ -38,5 +39,7 @@ public interface DishMapper {
     List<DishVO> findByCategoryId(Long categoryId);
 
     List<Dish> findByIds(List<Long> dishIds);
+
+    Integer countByMap(Map map);
 
 }

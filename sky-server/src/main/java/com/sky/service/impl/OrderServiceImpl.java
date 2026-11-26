@@ -417,8 +417,12 @@ public class OrderServiceImpl implements OrderServuce {
      * @param ordersRejectionDTO
      */
     public void rejection(OrdersRejectionDTO ordersRejectionDTO) throws Exception {
+
+
         // 根据id查询订单
         Orders ordersDB = orderMapper.getById(ordersRejectionDTO.getId());
+
+
 
         // 订单只有存在且状态为2（待接单）才可以拒单
         if (ordersDB == null || !ordersDB.getStatus().equals(Orders.TO_BE_CONFIRMED)) {
@@ -426,6 +430,7 @@ public class OrderServiceImpl implements OrderServuce {
         }
 
         //支付状态
+        /*
         Integer payStatus = ordersDB.getPayStatus();
         if (payStatus == Orders.PAID) {
             //用户已支付，需要退款
@@ -436,7 +441,7 @@ public class OrderServiceImpl implements OrderServuce {
                     new BigDecimal(0.01));
             log.info("申请退款：{}", refund);
         }
-
+ */
         // 拒单需要退款，根据订单id更新订单状态、拒单原因、取消时间
         Orders orders = new Orders();
         orders.setId(ordersDB.getId());
@@ -520,5 +525,25 @@ public class OrderServiceImpl implements OrderServuce {
         orders.setDeliveryTime(LocalDateTime.now());
 
         orderMapper.update(orders);
+    }
+
+    @Override
+    public void reminder(Long id) {
+        // 根据id查询订单
+        Orders ordersDB = orderMapper.getById(id);
+
+        // 校验订单是否存在，并且状态为3
+        if (ordersDB == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        // 通过websocket向客户端浏览器发送信息 type orderId content
+        Map map = new HashMap();
+        map.put("type", 2);  // 1 表示来单提醒，2 表示客户催单
+        map.put("orderId", ordersDB.getId());
+        map.put("content", "订单号" + ordersDB.getNumber());
+        String json = JSON.toJSONString(map);
+        webSocketServer.sendToAllClient(json);
+
     }
 }

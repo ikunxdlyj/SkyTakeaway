@@ -85,6 +85,7 @@ public class OrderController {
     @PutMapping("/rejection")
     @ApiOperation("拒单")
     public Result rejection(@RequestBody OrdersRejectionDTO ordersRejectionDTO) throws Exception {
+        System.out.println("分析............................"+ordersRejectionDTO);
         orderService.rejection(ordersRejectionDTO);
         return Result.success();
     }

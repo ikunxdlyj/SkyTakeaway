@@ -56,7 +56,7 @@ public class OrderController {
     @PutMapping("/payment")
     @ApiOperation("订单支付")
     public Result<OrderPaymentVO> payment(@RequestBody OrdersPaymentDTO ordersPaymentDTO) throws Exception {
-        System.out.println("数据..................."+ordersPaymentDTO);
+        System.out.println("数据..................." + ordersPaymentDTO);
 
         log.info("订单支付：{}", ordersPaymentDTO);
         OrderPaymentVO orderPaymentVO = orderServuce.payment(ordersPaymentDTO);
@@ -64,7 +64,7 @@ public class OrderController {
 
         // 模拟交易成功，修改数据库订单状态
         orderServuce.paySuccess(ordersPaymentDTO.getOrderNumber());
-        log.info("模拟交易成功：{}",ordersPaymentDTO.getOrderNumber());
+        log.info("模拟交易成功：{}", ordersPaymentDTO.getOrderNumber());
         return Result.success(orderPaymentVO);
     }
 
@@ -105,7 +105,7 @@ public class OrderController {
     @PutMapping("/cancel/{id}")
     @ApiOperation("取消订单")
     public Result cancel(@PathVariable("id") Long id) throws Exception {
-        System.out.println("退单的id............................."+id);
+        System.out.println("退单的id............................." + id);
         orderServuce.userCancelById(id);
         return Result.success();
     }
@@ -120,6 +120,13 @@ public class OrderController {
     @ApiOperation("再来一单")
     public Result repetition(@PathVariable Long id) {
         orderServuce.repetition(id);
+        return Result.success();
+    }
+
+    @GetMapping("/reminder/{id}")
+    @ApiOperation("客户催单")
+    public Result reminder(@PathVariable("id") Long id) {
+        orderServuce.reminder(id);
         return Result.success();
     }
 }
